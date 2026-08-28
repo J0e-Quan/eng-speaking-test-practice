@@ -163,7 +163,11 @@ async function initCountdown() {
   timerText.textContent = minute + ' : ' + seconds
   const timer = setInterval(() => {
     seconds--
-    timerText.textContent = minute + ' : ' + seconds
+    if (seconds < 10) {
+      timerText.textContent = minute + ' : 0' + seconds
+    } else {
+      timerText.textContent = minute + ' : ' + seconds
+    }
     if (seconds <= 10) {
       timerText.classList.add('warning')
     }
@@ -198,7 +202,11 @@ function initTimer(part) {
       seconds = 0
       minute++
     }
-    timerText.textContent = minute + ' : ' + seconds
+    if (seconds < 10) {
+      timerText.textContent = minute + ' : 0' + seconds
+    } else {
+      timerText.textContent = minute + ' : ' + seconds
+    }
     if (part === 2) {
       if (minute <= 1 && seconds < 45) {
         timerText.classList.add('warning')
