@@ -60,7 +60,14 @@ function renderPracticeUI(part) {
     updateInstruction("Answer the provided question! Click 'Next Question' when you're done, or 'Exit' if you want to stop early.")
     nextButton.addEventListener('click', () => nextQuestion(part))
   } else if (part === 2) {
-    question.textContent = getQuestion(2)
+    const questionObject = getQuestion(2)
+    question.textContent = questionObject.title + ', you should say:'
+    for (const point of questionObject.points) {
+      const pointElement = document.createElement('p')
+      pointElement.classList.add('point')
+      pointElement.textContent = '- ' + point
+      questionBox.appendChild(pointElement)
+    }
     const timerBox = document.createElement('div')
     timerBox.classList.add('timer-box')
     const timer = document.createElement('p')
@@ -135,25 +142,161 @@ function getQuestion(part) {
     }
     const questionNumber = Math.floor(Math.random() * (questions.length))
     const question = questions[questionNumber]
-    console.log(question + " (item no. " + questionNumber)
     // ensures question chosen has not been repeated
     if (usedQuestions.includes(question)) {
-      console.log('repeat question! picking again')
       // returns the question obtained from the rerun for displaying
       return getQuestion(part)
     } else {
-      usedQuestions.push(questions[questionNumber])
-      return questions[questionNumber]
+      usedQuestions.push(question)
+      return question
     }
   } else if (part === 2) {
-
+    const questions = [
+      {
+        title: 'Describe a book you have recently read',
+        points: [
+          'what kind of book it is',
+          'what it is about',
+          'what sort of people would enjoy it',
+          'and explain why you like it'
+        ]
+      },
+      {
+        title: 'Describe a piece of advice you recently received',
+        points: [
+          'when this happened',
+          'who gave you the advice',
+          'what the advice was',
+          'and explain how you felt about the advice'
+        ]
+      },
+      {
+        title: 'Describe a time you were embarassed',
+        points: [
+          'when it was',
+          'who you were with',
+          'what happened',
+          'and how you coped afterwards'
+        ]
+      },
+      {
+        title: 'Describe an interesting hobby',
+        points: [
+          'what it is',
+          'what kind of people do it',
+          'how it is done',
+          'and explain why you think it is interesting'
+        ]
+      },
+      {
+        title: 'Describe a family member you like',
+        points: [
+          'who it is',
+          'what relationship you have to that person',
+          'what that person is like',
+          'what you do together',
+          'and explain why you get on so well'
+        ]
+      },
+      {
+        title: 'Describe a gift you recently gave someone',
+        points: [
+          'who you gave it to',
+          'what kind of person he/she is',
+          'what the gift was',
+          'what occassion the gift was for',
+          'and explain why you chose that gift'
+        ]
+      },
+      {
+        title: 'Describe a useful website',
+        points: [
+          'what it is',
+          'how often you visit it',
+          'what kind of site it is',
+          'what kind of information it offers',
+          'and explain why you think it is useful'
+        ]
+      },
+      {
+        title: 'Describe something you do to relax',
+        points: [
+          'what it is',
+          'where you do it',
+          'when you first did it',
+          'and why you find it relaxing'
+        ]
+      },
+      {
+        title: 'Describe a place you have recently visited',
+        points: [
+          'where you went',
+          'who you went with',
+          'how you got there',
+          'and explain why you enjoyed it'
+        ]
+      },
+      {
+        title:  'Describe an unexpected event you experienced',
+        points: [
+          'what it was',
+          'when it happened',
+          'who was there',
+          'why it was unexpected',
+          'and explain why you enjoyed it'
+        ]
+      }
+    ]
+    // resets usedQuestions if there are no more unique questions
+    if (usedQuestions.length === questions.length) {
+      alert('All unique questions have been used up! Questions will now be repeated.')
+      for (let i = usedQuestions.length; i > 0; i--) {
+        usedQuestions.pop()
+      }
+    }
+    const questionNumber = Math.floor(Math.random() * (questions.length))
+    const question = questions[questionNumber]
+    // ensures question chosen has not been repeated
+    if (usedQuestions.some(usedQuestion => usedQuestion.title === question.title)) {
+      // returns the question obtained from the rerun for displaying
+      return getQuestion(part)
+    } else {
+      usedQuestions.push(question)
+      return question
+    }
   }
 }
 
 function nextQuestion(part) {
-  const question = getQuestion(part)
-  const questionText = document.querySelector('.question')
-  questionText.textContent = question
+  if (part === 1) {
+    const question = getQuestion(part)
+    const questionText = document.querySelector('.question')
+    questionText.textContent = question
+  } else if (part === 2) {
+    // remove all existing points first
+    const questionBoxPoints = document.querySelectorAll('.question-box p')
+    for (const point of questionBoxPoints) {
+      point.remove()
+    }
+    const question = getQuestion(part)
+    const questionText = document.querySelector('.question')
+    questionText.textContent = question.title + ', you should say:'
+    const questionBox = document.querySelector('.question-box')
+    for (const point of question.points) {
+      const pointElement = document.createElement('p')
+      pointElement.classList.add('point')
+      pointElement.textContent = '- ' + point
+      questionBox.appendChild(pointElement)
+    }
+    const timer = document.querySelector('.timer')
+    timer.classList.remove('safe', 'warning')
+    timer.textContent = "1 : 00"
+    updateInstruction("Prepare to answer the provided question! You have one minute to prepare.")
+    setTimeout(() => {
+      initCountdown()
+    }, ONE_SECOND);
+  }
+
 }
 
 async function initCountdown() {
@@ -161,7 +304,7 @@ async function initCountdown() {
   const minute = 0
   let seconds = 59
   timerText.textContent = minute + ' : ' + seconds
-  const timer = setInterval(() => {
+  const countdown = setInterval(() => {
     seconds--
     if (seconds < 10) {
       timerText.textContent = minute + ' : 0' + seconds
@@ -172,22 +315,27 @@ async function initCountdown() {
       timerText.classList.add('warning')
     }
     if (seconds <= 0) {
-      clearInterval(timer)
+      clearInterval(countdown)
       updateInstruction("Answer the given question now! Your answer should be around 2 minutes long. Press 'Next Question' when you're done!")
-      initTimer(2)
-      showNextButton(2)
+      // pass timer into showNextButton so that it can be cleared
+      const timer = initTimer(2)
+      showNextButton(2, timer)
     }
   }, ONE_SECOND);
 }
 
-function showNextButton(part) {
+function showNextButton(part, timer) {
   const buttons = document.querySelector('.buttons')
   const nextButton = document.createElement('button')
   nextButton.type = 'button'
   nextButton.classList.add('next-button')
   nextButton.textContent = 'Next Question'
   buttons.appendChild(nextButton)
-  nextButton.addEventListener('click', () => nextQuestion(part))
+  nextButton.addEventListener('click', () => {
+    clearInterval(timer)
+    nextQuestion(part)
+    nextButton.remove()
+  }, {once: true})
 }
 
 function initTimer(part) {
@@ -219,4 +367,5 @@ function initTimer(part) {
       }
     }
   }, ONE_SECOND);
+  return timer
 }

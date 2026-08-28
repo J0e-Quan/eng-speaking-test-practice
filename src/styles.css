@@ -123,6 +123,7 @@ body {
 }
 
 .buttons {
+  margin-top: 2rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -131,7 +132,6 @@ body {
 }
 
 .next-button {
-  margin-top: 4rem;
   background-color: rgb(7, 92, 7);
 }
 
@@ -141,7 +141,6 @@ body {
 }
 
 .exit-button {
-  margin-top: 4rem;
   background-color: rgb(98, 8, 8);
 }
 
@@ -151,14 +150,18 @@ body {
 }
 
 .question-box, .timer-box {
-  margin-top: 4rem;
+  margin-top: 2rem;
   background-color: rgb(100 100 100);
   padding: 1rem 2rem;
 }
 
 .question {
   font-size: 3rem;
-  text-align: center;
+}
+
+.point {
+  margin-top: 1rem;
+  font-size: 2rem;
 }
 
 .timer {
