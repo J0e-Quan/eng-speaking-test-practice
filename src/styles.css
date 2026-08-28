@@ -58,7 +58,7 @@ button {
 
 body {
   background-color: black;
-  padding: 1rem 2rem;
+  padding: 2rem 5rem;
   color: white;
   display: flex;
   flex-direction: column;
@@ -83,7 +83,7 @@ body {
   margin: 5rem 0;
 }
 
-.part-button {
+.part-button, .next-button, .exit-button {
   background-color: rgb(100 100 100);
   color: white;
   padding: 1rem 2rem;
@@ -116,4 +116,42 @@ body {
 
 .format-text {
   font-size: 1.5rem;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+.next-button {
+  margin-top: 4rem;
+  background-color: rgb(7, 92, 7);
+}
+
+.next-button:hover {
+  background-color: rgb(22, 200, 22);
+  box-shadow: 0px 0px 24px 12px rgb(22, 200, 22);
+}
+
+.exit-button {
+  margin-top: 4rem;
+  background-color: rgb(98, 8, 8);
+}
+
+.exit-button:hover {
+  background-color: rgb(220, 24, 24);
+  box-shadow: 0px 0px 24px 12px rgb(220, 24, 24);
+}
+
+.question-box {
+  margin-top: 4rem;
+  background-color: rgb(100 100 100);
+  padding: 1rem 2rem;
+}
+
+.question {
+  font-size: 3rem;
 }

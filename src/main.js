@@ -8,15 +8,13 @@ function beginPart(e) {
   const targetTextContent = e.target.textContent
   const targetPart = targetTextContent.at(-1)
   if (targetPart === '1') {
-    updateInstruction("Practicing Part 1")
+    updateTitle("Practicing Part 1")
+    renderPracticeUI(1)
   } else if (targetPart === '2') {
-    updateInstruction("Practicing Part 2")
+    updateTitle("Practicing Part 2")
   } else if (targetPart === '3') {
-    updateInstruction("Practicing Part 3")
+    updateTitle("Practicing Part 3")
   }
-  // removes everything except .hero-title
-  const heroText = document.querySelector('.hero-text')
-  heroText.remove()
   const parts = document.querySelector('.parts')
   parts.remove()
   const formatTitle = document.querySelector('.format-title')
@@ -25,7 +23,88 @@ function beginPart(e) {
   formats.remove()
 }
 
+function updateTitle(text) {
+  const title = document.querySelector('.hero-title')
+  title.textContent = text
+}
+
 function updateInstruction(text) {
-  const instruction = document.querySelector('.hero-title')
+  const instruction = document.querySelector('.hero-text')
   instruction.textContent = text
+}
+
+function renderPracticeUI(part) {
+  const questionBox = document.createElement('div')
+  questionBox.classList.add('question-box')
+  const question = document.createElement('h4')
+  question.classList.add('question')
+  question.textContent = getQuestion(1)
+  questionBox.appendChild(question)
+  document.body.appendChild(questionBox)
+  const buttons = document.createElement('nav')
+  buttons.classList.add('buttons')
+  const exitButton = document.createElement('button')
+  exitButton.type = 'button'
+  exitButton.classList.add('exit-button')
+  exitButton.textContent = 'Exit'
+  buttons.appendChild(exitButton)
+  const nextButton = document.createElement('button')
+  nextButton.type = 'button'
+  nextButton.classList.add('next-button')
+  nextButton.textContent = 'Next Question'
+  buttons.appendChild(nextButton)
+  document.body.appendChild(buttons)
+  updateInstruction("Answer the provided question! Click 'Next Question' when you're done, or 'Exit' if you want to stop early.")
+  // nextButton.addEventListener('click', () => nextQuestion(1), {once: true})
+}
+
+function getQuestion(part) {
+  if (part === 1) {
+    const questions =[
+      'If you had the chance, would you change course?',
+      'What was your first day at college like?',
+      'Where is your hometown?',
+      'Do you like your hometown?',
+      'Do you often visit your hometown?',
+      'What is your hometown like?',
+      'Has your hometown changed much since you were a child?',
+      'Where do you live?',
+      'What is your neighbourhood like?',
+      'Are you good at art?',
+      'Have you ever been to an art gallery?',
+      'Do you usually celebrate your birthdays?',
+      'How did you celebrate your last birthday?',
+      'What kind of clothes do you usually wear?',
+      'Do you often use a computer?',
+      'Do you prefer deskops or laptops?',
+      'What do you use your computer for?',
+      'What is your daily routine?',
+      'Do you usually have the same routine every day?',
+      'Who are you closest to in your family?',
+      'Do you prefer spending time with your family or friends?',
+      'What is your favourite food?',
+      'Is there any food you dislike?',
+      'Do you have a healthy diet?',
+      'Do you prefer going out on your own or with friends?',
+      'Do you have a hobby?',
+      'What hobbies are popular in your country?',
+      'How many foreign languages do you speak?',
+      'What is your favourite leisure activity?',
+      'Do you prefer to spend your free time with other people or alone?',
+      'Do you think leisure time is important?',
+      'What is your favourite type of music?',
+      'How do you usually get your news?',
+      'Do you have a pet?',
+      'Do you like animals?',
+      'Do you often read?',
+      'Do you have any e-books?',
+      'Do you like sport?',
+      'What is your favourite sport?',
+      'Do you ever use public transport?',
+      'What is your favourite mode of transport?',
+      'Do you like the weather in your country?'
+    ]
+    const questionNumber = Math.floor(Math.random() * (questions.length))
+    return questions[questionNumber]
+  }
 }
