@@ -69,7 +69,7 @@ body {
   font-size: 5rem;
 }
 
-.hero-text {
+.hero-text, .format-heading {
   font-size: 2.5rem;
 }
 
@@ -86,10 +86,32 @@ body {
   background-color: rgb(100 100 100);
   color: white;
   padding: 1rem 2rem;
-  font-size: 2.5rem;
+  font-size: 4rem;
 }
 
 .part-button:hover {
   background-color: rgb(150 150 150);
-  box-shadow: 2px 0px 24px 8px blue;
+  box-shadow: 2px 0px 32px 24px blue;
+}
+
+.format-title {
+  font-size: 4rem;
+  margin-bottom: 2rem;
+}
+
+.format-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem
+}
+
+.format-card {
+  max-width: 1000px;
+  padding: 1rem 2rem;
+  background-color: rgb(50 50 50);
+}
+
+.format-text {
+  font-size: 1.5rem;
 }
