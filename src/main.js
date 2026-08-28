@@ -48,15 +48,17 @@ function renderPracticeUI(part) {
   exitButton.classList.add('exit-button')
   exitButton.textContent = 'Exit'
   buttons.appendChild(exitButton)
-  const nextButton = document.createElement('button')
-  nextButton.type = 'button'
-  nextButton.classList.add('next-button')
-  nextButton.textContent = 'Next Question'
-  buttons.appendChild(nextButton)
-  document.body.appendChild(buttons)
-  updateInstruction("Answer the provided question! Click 'Next Question' when you're done, or 'Exit' if you want to stop early.")
-  exitButton.addEventListener('click', () => {})
-  nextButton.addEventListener('click', () => nextQuestion(1))
+  if (part === 1) {
+    const nextButton = document.createElement('button')
+    nextButton.type = 'button'
+    nextButton.classList.add('next-button')
+    nextButton.textContent = 'Next Question'
+    buttons.appendChild(nextButton)
+    document.body.appendChild(buttons)
+    updateInstruction("Answer the provided question! Click 'Next Question' when you're done, or 'Exit' if you want to stop early.")
+    nextButton.addEventListener('click', () => nextQuestion(part))
+  }
+  exitButton.addEventListener('click', () => {window.location.href ='/'}, {once: true})
 }
 
 const usedQuestions = []
