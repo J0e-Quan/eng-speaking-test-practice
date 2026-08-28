@@ -57,7 +57,7 @@ function renderPracticeUI(part) {
     nextButton.classList.add('next-button')
     nextButton.textContent = 'Next Question'
     buttons.appendChild(nextButton)
-    updateInstruction("Answer the provided question! Click 'Next Question' when you're done, or 'Exit' if you want to stop early.")
+    updateInstruction("Answer the provided question! Click 'Next Question' when you're done.")
     nextButton.addEventListener('click', () => nextQuestion(part))
   } else if (part === 2) {
     const questionObject = getQuestion(2)
