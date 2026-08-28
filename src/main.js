@@ -12,8 +12,10 @@ function beginPart(e) {
     renderPracticeUI(1)
   } else if (targetPart === '2') {
     updateTitle("Practicing Part 2")
+    renderPracticeUI(2)
   } else if (targetPart === '3') {
     updateTitle("Practicing Part 3")
+    renderPracticeUI(3)
   }
   const parts = document.querySelector('.parts')
   parts.remove()
@@ -38,7 +40,6 @@ function renderPracticeUI(part) {
   questionBox.classList.add('question-box')
   const question = document.createElement('h4')
   question.classList.add('question')
-  question.textContent = getQuestion(1)
   questionBox.appendChild(question)
   document.body.appendChild(questionBox)
   const buttons = document.createElement('nav')
@@ -47,21 +48,37 @@ function renderPracticeUI(part) {
   exitButton.type = 'button'
   exitButton.classList.add('exit-button')
   exitButton.textContent = 'Exit'
+  exitButton.addEventListener('click', () => {window.location.href ='/'}, {once: true})
   buttons.appendChild(exitButton)
   if (part === 1) {
+    question.textContent = getQuestion(1)
     const nextButton = document.createElement('button')
     nextButton.type = 'button'
     nextButton.classList.add('next-button')
     nextButton.textContent = 'Next Question'
     buttons.appendChild(nextButton)
-    document.body.appendChild(buttons)
     updateInstruction("Answer the provided question! Click 'Next Question' when you're done, or 'Exit' if you want to stop early.")
     nextButton.addEventListener('click', () => nextQuestion(part))
+  } else if (part === 2) {
+    question.textContent = getQuestion(2)
+    const timerBox = document.createElement('div')
+    timerBox.classList.add('timer-box')
+    const timer = document.createElement('p')
+    timer.classList.add('timer')
+    timer.textContent = '1 : 00'
+    timerBox.appendChild(timer)
+    document.body.appendChild(timerBox)
+    updateInstruction("Prepare to answer the provided question! You have one minute to prepare.")
+    setTimeout(() => {
+      initCountdown()
+    }, ONE_SECOND);
   }
-  exitButton.addEventListener('click', () => {window.location.href ='/'}, {once: true})
+  // buttons should always be "at the end" of the UI, so its appended last
+  document.body.appendChild(buttons)
 }
 
 const usedQuestions = []
+const ONE_SECOND = 1000
 
 function getQuestion(part) {
   if (part === 1) {
@@ -128,6 +145,8 @@ function getQuestion(part) {
       usedQuestions.push(questions[questionNumber])
       return questions[questionNumber]
     }
+  } else if (part === 2) {
+
   }
 }
 
@@ -135,4 +154,61 @@ function nextQuestion(part) {
   const question = getQuestion(part)
   const questionText = document.querySelector('.question')
   questionText.textContent = question
+}
+
+async function initCountdown() {
+  const timerText = document.querySelector('.timer')
+  const minute = 0
+  let seconds = 59
+  timerText.textContent = minute + ' : ' + seconds
+  const timer = setInterval(() => {
+    seconds--
+    timerText.textContent = minute + ' : ' + seconds
+    if (seconds <= 10) {
+      timerText.classList.add('warning')
+    }
+    if (seconds <= 0) {
+      clearInterval(timer)
+      updateInstruction("Answer the given question now! Your answer should be around 2 minutes long. Press 'Next Question' when you're done!")
+      initTimer(2)
+      showNextButton(2)
+    }
+  }, ONE_SECOND);
+}
+
+function showNextButton(part) {
+  const buttons = document.querySelector('.buttons')
+  const nextButton = document.createElement('button')
+  nextButton.type = 'button'
+  nextButton.classList.add('next-button')
+  nextButton.textContent = 'Next Question'
+  buttons.appendChild(nextButton)
+  nextButton.addEventListener('click', () => nextQuestion(part))
+}
+
+function initTimer(part) {
+  const timerText = document.querySelector('.timer')
+  let minute = 0
+  let seconds = 0
+  timerText.textContent = '0 : 00'
+  const timer = setInterval(() => {
+    if (seconds < 59) {
+      seconds++
+    } else {
+      seconds = 0
+      minute++
+    }
+    timerText.textContent = minute + ' : ' + seconds
+    if (part === 2) {
+      if (minute <= 1 && seconds < 45) {
+        timerText.classList.add('warning')
+      }
+      if (minute === 1 && seconds >= 45) {
+        timerText.classList.remove('warning')
+      }
+      if (minute >= 2) {
+        timerText.classList.add('safe')
+      }
+    }
+  }, ONE_SECOND);
 }
