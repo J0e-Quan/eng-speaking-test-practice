@@ -79,6 +79,33 @@ function renderPracticeUI(part) {
     setTimeout(() => {
       initCountdown()
     }, ONE_SECOND);
+  } else if (part === 3) {
+    const questionObject = getQuestion(3)
+    const topicText = document.createElement('p')
+    topicText.classList.add('topic')
+    topicText.textContent = 'Topic: ' + questionObject.topic + ' (' + questionObject.id + '.1)'
+    // inserts topicText before question
+    questionBox.prepend(topicText)
+    question.textContent = questionObject.questions[0]
+    const timerBox = document.createElement('div')
+    timerBox.classList.add('timer-box')
+    const timerText = document.createElement('p')
+    timerText.classList.add('timer')
+    timerText.textContent = '0 : 00'
+    timerBox.appendChild(timerText)
+    document.body.appendChild(timerBox)
+    const timer = initTimer(3)
+    console.log(timer)
+    const nextButton = document.createElement('button')
+    nextButton.type = 'button'
+    nextButton.classList.add('next-button')
+    nextButton.textContent = 'Next Question'
+    buttons.appendChild(nextButton)
+    updateInstruction("Answer the provided question! Click 'Next Question' when you're done.")
+    nextButton.addEventListener('click', () => {
+      clearInterval(timer)
+      nextQuestion(part)
+    }, {once: true})
   }
   // buttons should always be "at the end" of the UI, so its appended last
   document.body.appendChild(buttons)
@@ -264,6 +291,136 @@ function getQuestion(part) {
       usedQuestions.push(question)
       return question
     }
+  } else if (part === 3) {
+    const questions = [
+      {
+        topic: 'Advertising',
+        id: 1,
+        questions: [
+          'Do you think adverts have a big impact on what people buy?',
+          'Are adverts useful for people?',
+          'What kinds of adverts are most common in your country?',
+          'Which is more effective, adverts on TV or adverts on social media?',
+          'Do you think advertising aimed at children is acceptable?',
+          'What do you think about advertising for fast food?',
+          'Do you think some types of adverts should be banned?'
+        ]
+      },
+      {
+        topic: 'Decision Making',
+        id: 2,
+        questions: [
+          'Why do some people find it difficult to make decisions?',
+          'What kinds of big decisions do people have to make in their lives?',
+          'Do you think people ought to get advice before making big decisions?',
+          'Do you think young people today have different types of decisions to make compared to young people in the past?',
+          'Should children be allowed to make decisions on their own?',
+          'What do you think about people who change their minds after making a decision?'
+        ]
+      },
+      {
+        topic: 'Health',
+        id: 3,
+        questions: [
+          'How can people improve their health?',
+          'Do elderly people do much exercise in your country?',
+          'Do you think all illness can be prevented?',
+          'Do you think there will be less illness in the future?',
+          'Do you think healthcare should be free?',
+          'What makes a good doctor?'
+        ]
+      },
+      {
+        topic: 'Internet',
+        id: 4,
+        questions: [
+          'Do most people have a computer at home in your country?',
+          'Do you think all information on the Internet is true?',
+          'How can people find reliable information on the Internet?',
+          'How has the Internet changed the way we live?',
+          'How has the Internet changed the way we work?',
+          'Do you think the Internet is safe for children to use unsupervised?'
+        ]
+      },
+      {
+        topic: 'Leadership',
+        id: 5,
+        questions: [
+          'What traits does a good leader have?',
+          'Do you think leaders should be physically attractive?',
+          'Why do some leaders lose popularity?',
+          'Do you think people are born to be a good leader, or is it something that can be learnt?',
+          'How can leadership be taught in schools?',
+          'Do you think leaders should be good listeners?',
+          'How do leaders motivate people to follow them?'
+        ]
+      },
+      {
+        topic: 'Punctuality',
+        id: 6,
+        questions: [
+          'Is punctuality important in your country?',
+          'Do you think being on time is more important now than in the past?',
+          'How do people make sure they are on time for an appointment?',
+          'Why do you think some people are frequently late?',
+          'Is it easy to control one\'s time?',
+          'How can a person balance their daily schedule?',
+          'What is the main reason people run out of time?'
+        ]
+      },
+      {
+        topic: 'Socialising',
+        id: 7,
+        questions: [
+          'Do you think it is safe to meet new people online?',
+          'Do you think it is important for friends to spend time together?',
+          'What kinds of things do you and your friends like to do together?',
+          'Do you think families spend enough time together these days?',
+          'Do you think it is safe for children to socialise online?',
+          'How has socialising changed over the last few decades?'
+        ]
+      },
+      {
+        topic: 'Transportation',
+        id: 8,
+        questions: [
+          'How do most people travel around in your country?',
+          'What do you think of the public transportation in your country?',
+          'How could the public transportation be improved?',
+          'What do you think of budget air travel?',
+          'Do you think all transport will one day be run on green energy?',
+          'Do you think people should walk more rather than using cars?'
+        ]
+      },
+      {
+        topic: 'Work',
+        id: 9,
+        questions: [
+          'Do you think job satisfaction is more important than salary when choosing a job?',
+          'What skills do you think are needed to get a good job these days?',
+          'Do you think women should be able to do all the same jobs that men do?',
+          'What is the difference between white collar and blue collar jobs?',
+          'What jobs do you think are most valuable to society?',
+          'At what age should people be allowed to retire?'
+        ]
+      }
+    ]
+    // resets usedQuestions if there are no more unique questions
+    if (usedQuestions.length === questions.length) {
+      alert('All unique questions have been used up! Questions will now be repeated.')
+      for (let i = usedQuestions.length; i > 0; i--) {
+        usedQuestions.pop()
+      }
+    }
+    const questionNumber = Math.floor(Math.random() * (questions.length))
+    const question = questions[questionNumber]
+    // ensures question chosen has not been repeated
+    if (usedQuestions.some(usedQuestion => usedQuestion.topic === question.topic)) {
+      // returns the question obtained from the rerun for displaying
+      return getQuestion(part)
+    } else {
+      return question
+    }
   }
 }
 
@@ -295,11 +452,150 @@ function nextQuestion(part) {
     setTimeout(() => {
       initCountdown()
     }, ONE_SECOND);
+  } else if (part === 3){
+    // copy of questions from getQuestion(3)
+    const questions = [
+      {
+        topic: 'Advertising',
+        id: 1,
+        questions: [
+          'Do you think adverts have a big impact on what people buy?',
+          'Are adverts useful for people?',
+          'What kinds of adverts are most common in your country?',
+          'Which is more effective, adverts on TV or adverts on social media?',
+          'Do you think advertising aimed at children is acceptable?',
+          'What do you think about advertising for fast food?',
+          'Do you think some types of adverts should be banned?'
+        ]
+      },
+      {
+        topic: 'Decision Making',
+        id: 2,
+        questions: [
+          'Why do some people find it difficult to make decisions?',
+          'What kinds of big decisions do people have to make in their lives?',
+          'Do you think people ought to get advice before making big decisions?',
+          'Do you think young people today have different types of decisions to make compared to young people in the past?',
+          'Should children be allowed to make decisions on their own?',
+          'What do you think about people who change their minds after making a decision?'
+        ]
+      },
+      {
+        topic: 'Health',
+        id: 3,
+        questions: [
+          'How can people improve their health?',
+          'Do elderly people do much exercise in your country?',
+          'Do you think all illness can be prevented?',
+          'Do you think there will be less illness in the future?',
+          'Do you think healthcare should be free?',
+          'What makes a good doctor?'
+        ]
+      },
+      {
+        topic: 'Internet',
+        id: 4,
+        questions: [
+          'Do most people have a computer at home in your country?',
+          'Do you think all information on the Internet is true?',
+          'How can people find reliable information on the Internet?',
+          'How has the Internet changed the way we live?',
+          'How has the Internet changed the way we work?',
+          'Do you think the Internet is safe for children to use unsupervised?'
+        ]
+      },
+      {
+        topic: 'Leadership',
+        id: 5,
+        questions: [
+          'What traits does a good leader have?',
+          'Do you think leaders should be physically attractive?',
+          'Why do some leaders lose popularity?',
+          'Do you think people are born to be a good leader, or is it something that can be learnt?',
+          'How can leadership be taught in schools?',
+          'Do you think leaders should be good listeners?',
+          'How do leaders motivate people to follow them?'
+        ]
+      },
+      {
+        topic: 'Punctuality',
+        id: 6,
+        questions: [
+          'Is punctuality important in your country?',
+          'Do you think being on time is more important now than in the past?',
+          'How do people make sure they are on time for an appointment?',
+          'Why do you think some people are frequently late?',
+          'Is it easy to control one\'s time?',
+          'How can a person balance their daily schedule?',
+          'What is the main reason people run out of time?'
+        ]
+      },
+      {
+        topic: 'Socialising',
+        id: 7,
+        questions: [
+          'Do you think it is safe to meet new people online?',
+          'Do you think it is important for friends to spend time together?',
+          'What kinds of things do you and your friends like to do together?',
+          'Do you think families spend enough time together these days?',
+          'Do you think it is safe for children to socialise online?',
+          'How has socialising changed over the last few decades?'
+        ]
+      },
+      {
+        topic: 'Transportation',
+        id: 8,
+        questions: [
+          'How do most people travel around in your country?',
+          'What do you think of the public transportation in your country?',
+          'How could the public transportation be improved?',
+          'What do you think of budget air travel?',
+          'Do you think all transport will one day be run on green energy?',
+          'Do you think people should walk more rather than using cars?'
+        ]
+      },
+      {
+        topic: 'Work',
+        id: 9,
+        questions: [
+          'Do you think job satisfaction is more important than salary when choosing a job?',
+          'What skills do you think are needed to get a good job these days?',
+          'Do you think women should be able to do all the same jobs that men do?',
+          'What is the difference between white collar and blue collar jobs?',
+          'What jobs do you think are most valuable to society?',
+          'At what age should people be allowed to retire?'
+        ]
+      }
+    ]
+    const topicText = document.querySelector('.topic')
+    const timerText = document.querySelector('.timer')
+    const questionText = document.querySelector('.question')
+    // uses the (x.y) at the end of the topic to identify what question to display
+    const topicID = topicText.textContent.at(-4)
+    const questionNumber = topicText.textContent.at(-2)
+    const currentTopic = questions[topicID - 1]
+    if (questionNumber < currentTopic.questions.length) {
+      questionText.textContent = currentTopic.questions[questionNumber]
+      const topicText = document.querySelector('.topic')
+      topicText.textContent = 'Topic: ' + currentTopic.topic + ' (' + topicID + '.' + (Number(questionNumber) + 1) + ')'
+    } else {
+      usedQuestions.push(currentTopic)
+      const questionObject = getQuestion(3)
+      topicText.textContent = 'Topic: ' + questionObject.topic + ' (' + questionObject.id + '.1)'
+      questionText.textContent = questionObject.questions[0]
+    }
+    timerText.classList.remove('safe', 'warning')
+    timerText.textContent = "0 : 00"
+    const timer = initTimer(3)
+    const nextButton = document.querySelector('.next-button')
+    nextButton.addEventListener('click', () => {
+      clearInterval(timer)
+      nextQuestion(part)
+    }, {once: true})
   }
-
 }
 
-async function initCountdown() {
+function initCountdown() {
   const timerText = document.querySelector('.timer')
   const minute = 0
   let seconds = 59
@@ -342,6 +638,9 @@ function initTimer(part) {
   const timerText = document.querySelector('.timer')
   let minute = 0
   let seconds = 0
+  if (part === 3) {
+    timerText.classList.add('warning')
+  }
   timerText.textContent = '0 : 00'
   const timer = setInterval(() => {
     if (seconds < 59) {
@@ -363,6 +662,13 @@ function initTimer(part) {
         timerText.classList.remove('warning')
       }
       if (minute >= 2) {
+        timerText.classList.add('safe')
+      }
+    } else if (part === 3) {
+      if (minute === 0 && seconds < 30) {
+        timerText.classList.add('warning')
+      } else {
+        timerText.classList.remove('warning')
         timerText.classList.add('safe')
       }
     }

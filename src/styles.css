@@ -159,6 +159,11 @@ body {
   font-size: 3rem;
 }
 
+.topic {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
 .point {
   margin-top: 1rem;
   font-size: 2rem;
