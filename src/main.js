@@ -55,8 +55,11 @@ function renderPracticeUI(part) {
   buttons.appendChild(nextButton)
   document.body.appendChild(buttons)
   updateInstruction("Answer the provided question! Click 'Next Question' when you're done, or 'Exit' if you want to stop early.")
-  // nextButton.addEventListener('click', () => nextQuestion(1), {once: true})
+  exitButton.addEventListener('click', () => {})
+  nextButton.addEventListener('click', () => nextQuestion(1))
 }
+
+const usedQuestions = []
 
 function getQuestion(part) {
   if (part === 1) {
@@ -104,7 +107,30 @@ function getQuestion(part) {
       'What is your favourite mode of transport?',
       'Do you like the weather in your country?'
     ]
+    // resets usedQuestions if there are no more unique questions
+    if (usedQuestions.length === questions.length) {
+      alert('All unique questions have been used up! Questions will now be repeated.')
+      for (let i = usedQuestions.length; i > 0; i--) {
+        usedQuestions.pop()
+      }
+    }
     const questionNumber = Math.floor(Math.random() * (questions.length))
-    return questions[questionNumber]
+    const question = questions[questionNumber]
+    console.log(question + " (item no. " + questionNumber)
+    // ensures question chosen has not been repeated
+    if (usedQuestions.includes(question)) {
+      console.log('repeat question! picking again')
+      // returns the question obtained from the rerun for displaying
+      return getQuestion(part)
+    } else {
+      usedQuestions.push(questions[questionNumber])
+      return questions[questionNumber]
+    }
   }
+}
+
+function nextQuestion(part) {
+  const question = getQuestion(part)
+  const questionText = document.querySelector('.question')
+  questionText.textContent = question
 }
