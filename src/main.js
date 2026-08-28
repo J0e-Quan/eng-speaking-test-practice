@@ -1,8 +1,20 @@
 import './styles.css'
 
 const partButtons = document.querySelector('.parts')
-
+const openModalButton = document.querySelector('.info-button')
+const infoModal = document.querySelector('.info-modal')
 partButtons.addEventListener('click', beginPart, {once: true})
+openModalButton.addEventListener('click', () => {
+  infoModal.showModal()
+  // scroll the modal to top
+  infoModal.scrollTop = 0
+  document.body.classList.add('scroll-disabled')
+  const closeModalButton = document.querySelector('.close-info-button')
+  closeModalButton.addEventListener('click', () => {
+    infoModal.close()
+    document.body.classList.remove('scroll-disabled')
+  }, {once: true})
+})
 
 function beginPart(e) {
   const targetTextContent = e.target.textContent
