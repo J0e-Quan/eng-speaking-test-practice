@@ -213,12 +213,12 @@ body {
 }
 
 .info-title {
-  font-size: 3rem;
+  font-size: 3.5rem;
   margin-bottom: 1rem;
 }
 
 .info-note {
-  font-size: 1.5rem;
+  font-size: 2rem;
   margin-bottom: 2rem;
 }
 
@@ -230,4 +230,12 @@ body {
 .info-text {
   font-size: 1.5rem;
   margin-bottom: 1rem;
+}
+
+a {
+  color: rgb(100, 200, 255);
+}
+
+a:hover {
+  text-decoration-thickness: 4px;
 }
