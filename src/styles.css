@@ -93,6 +93,8 @@ body {
   color: white;
   padding: 1rem 2rem;
   font-size: 4rem;
+  transition: 0.25s box-shadow, 0.5s background-color;
+  box-shadow: none;
 }
 
 .info-button {
@@ -174,8 +176,13 @@ body {
   font-size: 2rem;
 }
 
+.timer-box {
+  transition: 0.5s box-shadow;
+}
+
 .timer {
   font-size: 4rem;
+  transition: 0.5s color;
 }
 
 .warning {
