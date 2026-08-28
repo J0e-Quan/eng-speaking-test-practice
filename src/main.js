@@ -31,6 +31,7 @@ function beginPart(e) {
   }
   const parts = document.querySelector('.parts')
   parts.remove()
+  openModalButton.remove()
   const formatTitle = document.querySelector('.format-title')
   formatTitle.remove()
   const formats = document.querySelector('.format-wrapper')
