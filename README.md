@@ -2,7 +2,7 @@
 
 Simple utility for practicing IELTS-like speaking test for my Academic English subject
 
-Live demo link:
+Live demo link: https://j0e-quan.github.io/eng-speaking-test-practice/
 
 ## Technologies used:
 
