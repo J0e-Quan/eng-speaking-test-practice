@@ -293,6 +293,9 @@ a:hover {
     padding: 0.5rem 1rem 1rem 1rem;
     margin: 1rem auto;
   }
+  .info-title {
+    line-height: 1.2;
+  }
   .info-title,
   .timer {
     font-size: 2.5rem;
