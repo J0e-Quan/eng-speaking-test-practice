@@ -269,7 +269,7 @@ a:hover {
     font-size: 2.5rem;
   }
   .hero-text {
-    font-size: 2rem;
+    font-size: 1.5rem;
   }
   .part-button,
   .next-button,
@@ -292,10 +292,20 @@ a:hover {
     padding: 0.5rem 1rem 1rem 1rem;
     margin: 1rem auto;
   }
-  .info-title {
+  .info-title, .timer {
     font-size: 2.5rem;
   }
   .info-note, .info-text {
+    font-size: 1.5rem;
+  }
+  .question-box, .timer-box {
+    padding: 0.5rem 1rem;
+  }
+  .question {
+    font-size: 2rem;
+  }
+  .point {
+    margin-top: 0.5rem;
     font-size: 1.5rem;
   }
 }
