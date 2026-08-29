@@ -68,7 +68,7 @@ function renderPracticeUI(part) {
   exitButton.addEventListener(
     'click',
     () => {
-      window.location.href = '/'
+      location.reload()
     },
     { once: true }
   )
