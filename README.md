@@ -17,6 +17,7 @@ Live demo link: https://j0e-quan.github.io/eng-speaking-test-practice/
 - Practice all 3 parts of the speaking test
 - Built-in timers ensure you are prepared to speak for the specified lengths
 - Extensive question bank provides practice on a wide range of topics
+- Responsive design ensures site is usable on any device
 
 ## Credits:
 
@@ -24,7 +25,9 @@ Live demo link: https://j0e-quan.github.io/eng-speaking-test-practice/
 
 ## Gallery:
 
-![alt-text](img-path)
+![homescreen on a desktop viewport](/readme-assets/homescreen.jpeg)
+![practice UI on a desktop viewport](/readme-assets/practice-desktop.jpeg)
+![practice UI on a mobile viewport](/readme-assets/practice-mobile.png)
 
 ## Getting started:
 

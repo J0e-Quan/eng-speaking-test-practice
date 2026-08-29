@@ -218,7 +218,7 @@ body {
 }
 
 .info-modal {
-  margin: 2rem;
+  margin: 2rem auto;
   background-color: rgb(50 50 50);
   padding: 1rem 2rem 2rem 2rem;
 }
@@ -265,7 +265,8 @@ a:hover {
   body {
     padding: 1rem 2rem;
   }
-  .hero-title, .format-title {
+  .hero-title,
+  .format-title {
     font-size: 2.5rem;
   }
   .hero-text {
@@ -292,13 +293,16 @@ a:hover {
     padding: 0.5rem 1rem 1rem 1rem;
     margin: 1rem auto;
   }
-  .info-title, .timer {
+  .info-title,
+  .timer {
     font-size: 2.5rem;
   }
-  .info-note, .info-text {
+  .info-note,
+  .info-text {
     font-size: 1.5rem;
   }
-  .question-box, .timer-box {
+  .question-box,
+  .timer-box {
     padding: 0.5rem 1rem;
   }
   .question {
