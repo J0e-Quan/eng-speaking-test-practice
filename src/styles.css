@@ -288,4 +288,14 @@ a:hover {
   .format-card {
     padding: 0.5rem 1rem;
   }
+  .info-modal {
+    padding: 0.5rem 1rem 1rem 1rem;
+    margin: 1rem auto;
+  }
+  .info-title {
+    font-size: 2.5rem;
+  }
+  .info-note, .info-text {
+    font-size: 1.5rem;
+  }
 }
