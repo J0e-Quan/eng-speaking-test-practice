@@ -118,6 +118,7 @@ body {
 
 .format-title {
   font-size: 4rem;
+  line-height: 1.2;
   margin-bottom: 2rem;
   text-align: center;
 }
@@ -258,4 +259,33 @@ a {
 
 a:hover {
   text-decoration-thickness: 4px;
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 1rem 2rem;
+  }
+  .hero-title, .format-title {
+    font-size: 2.5rem;
+  }
+  .hero-text {
+    font-size: 2rem;
+  }
+  .part-button,
+  .next-button,
+  .exit-button,
+  .info-button,
+  .close-info-button {
+    font-size: 2rem;
+  }
+  .parts {
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .info-button {
+    margin: 2rem 0;
+  }
+  .format-card {
+    padding: 0.5rem 1rem;
+  }
 }
