@@ -456,6 +456,17 @@ function nextQuestion(part) {
     const question = getQuestion(part)
     const questionText = document.querySelector('.question')
     questionText.textContent = question
+    // remove existing next-button and add it again to fix mobile hover animation staying after click
+    const oldNextButton = document.querySelector('.next-button')
+    oldNextButton.remove()
+    const buttons = document.querySelector('.buttons')
+    const nextButton = document.createElement('button')
+    nextButton.type = 'button'
+    nextButton.classList.add('next-button')
+    nextButton.textContent = 'Next Question'
+    buttons.appendChild(nextButton)
+    updateInstruction("Answer the provided question! Click 'Next Question' when you're done.")
+    nextButton.addEventListener('click', () => nextQuestion(part))
   } else if (part === 2) {
     // remove all existing points first
     const questionBoxPoints = document.querySelectorAll('.question-box p')
