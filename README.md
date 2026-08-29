@@ -6,17 +6,21 @@ Live demo link:
 
 ## Technologies used:
 
--
+- HTML for basic page layout
+- CSS for styling page elements and use of web fonts (Inter and Urbanist)
+- JavaScript for practice UI and logic
 - npm and webpack for managing and bundling code modules
 - Git for version control
 
 ## Key features:
 
--
+- Practice all 3 parts of the speaking test
+- Built-in timers ensure you are prepared to speak for the specified lengths
+- Extensive question bank provides practice on a wide range of topics
 
 ## Credits:
 
--
+- Questions and topics were taken from <a href="https://ieltsliz.com/ielts-speaking-free-lessons-essential-tips/" target="_blank" rel="noreferrer">IELTS Liz</a>.
 
 ## Gallery:
 
