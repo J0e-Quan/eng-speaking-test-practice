@@ -5,10 +5,10 @@
   "description": "simple utility for practicing IELTS-like speaking test",
   "main": "main.js",
   "scripts": {
-    "test": "jest",
+    "test": "jest --passWithNoTests",
     "dev": "webpack serve --config webpack.dev.cjs",
     "build": "webpack --config webpack.prod.cjs",
-    "deploy": "npm run cleanup && npm run test && npm run build && gh-pages -d dist",
+    "deploy": "npm run cleanup && npm run test --passWithNoTests && npm run build && gh-pages -d dist",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",

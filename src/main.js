@@ -3,30 +3,34 @@ import './styles.css'
 const partButtons = document.querySelector('.parts')
 const openModalButton = document.querySelector('.info-button')
 const infoModal = document.querySelector('.info-modal')
-partButtons.addEventListener('click', beginPart, {once: true})
+partButtons.addEventListener('click', beginPart, { once: true })
 openModalButton.addEventListener('click', () => {
   infoModal.showModal()
   // scroll the modal to top
   infoModal.scrollTop = 0
   document.body.classList.add('scroll-disabled')
   const closeModalButton = document.querySelector('.close-info-button')
-  closeModalButton.addEventListener('click', () => {
-    infoModal.close()
-    document.body.classList.remove('scroll-disabled')
-  }, {once: true})
+  closeModalButton.addEventListener(
+    'click',
+    () => {
+      infoModal.close()
+      document.body.classList.remove('scroll-disabled')
+    },
+    { once: true }
+  )
 })
 
 function beginPart(e) {
   const targetTextContent = e.target.textContent
   const targetPart = targetTextContent.at(-1)
   if (targetPart === '1') {
-    updateTitle("Practicing Part 1")
+    updateTitle('Practicing Part 1')
     renderPracticeUI(1)
   } else if (targetPart === '2') {
-    updateTitle("Practicing Part 2")
+    updateTitle('Practicing Part 2')
     renderPracticeUI(2)
   } else if (targetPart === '3') {
-    updateTitle("Practicing Part 3")
+    updateTitle('Practicing Part 3')
     renderPracticeUI(3)
   }
   const parts = document.querySelector('.parts')
@@ -61,7 +65,13 @@ function renderPracticeUI(part) {
   exitButton.type = 'button'
   exitButton.classList.add('exit-button')
   exitButton.textContent = 'Exit'
-  exitButton.addEventListener('click', () => {window.location.href ='/'}, {once: true})
+  exitButton.addEventListener(
+    'click',
+    () => {
+      window.location.href = '/'
+    },
+    { once: true }
+  )
   buttons.appendChild(exitButton)
   if (part === 1) {
     question.textContent = getQuestion(1)
@@ -88,10 +98,10 @@ function renderPracticeUI(part) {
     timer.textContent = '1 : 00'
     timerBox.appendChild(timer)
     document.body.appendChild(timerBox)
-    updateInstruction("Prepare to answer the provided question! You have one minute to prepare.")
+    updateInstruction('Prepare to answer the provided question! You have one minute to prepare.')
     setTimeout(() => {
       initCountdown()
-    }, ONE_SECOND);
+    }, ONE_SECOND)
   } else if (part === 3) {
     const questionObject = getQuestion(3)
     const topicText = document.createElement('p')
@@ -115,10 +125,14 @@ function renderPracticeUI(part) {
     nextButton.textContent = 'Next Question'
     buttons.appendChild(nextButton)
     updateInstruction("Answer the provided question! Click 'Next Question' when you're done.")
-    nextButton.addEventListener('click', () => {
-      clearInterval(timer)
-      nextQuestion(part)
-    }, {once: true})
+    nextButton.addEventListener(
+      'click',
+      () => {
+        clearInterval(timer)
+        nextQuestion(part)
+      },
+      { once: true }
+    )
   }
   // buttons should always be "at the end" of the UI, so its appended last
   document.body.appendChild(buttons)
@@ -129,7 +143,7 @@ const ONE_SECOND = 1000
 
 function getQuestion(part) {
   if (part === 1) {
-    const questions =[
+    const questions = [
       'If you had the chance, would you change course?',
       'What was your first day at college like?',
       'Where is your hometown?',
@@ -180,7 +194,7 @@ function getQuestion(part) {
         usedQuestions.pop()
       }
     }
-    const questionNumber = Math.floor(Math.random() * (questions.length))
+    const questionNumber = Math.floor(Math.random() * questions.length)
     const question = questions[questionNumber]
     // ensures question chosen has not been repeated
     if (usedQuestions.includes(question)) {
@@ -277,7 +291,7 @@ function getQuestion(part) {
         ]
       },
       {
-        title:  'Describe an unexpected event you experienced',
+        title: 'Describe an unexpected event you experienced',
         points: [
           'what it was',
           'when it happened',
@@ -294,10 +308,10 @@ function getQuestion(part) {
         usedQuestions.pop()
       }
     }
-    const questionNumber = Math.floor(Math.random() * (questions.length))
+    const questionNumber = Math.floor(Math.random() * questions.length)
     const question = questions[questionNumber]
     // ensures question chosen has not been repeated
-    if (usedQuestions.some(usedQuestion => usedQuestion.title === question.title)) {
+    if (usedQuestions.some((usedQuestion) => usedQuestion.title === question.title)) {
       // returns the question obtained from the rerun for displaying
       return getQuestion(part)
     } else {
@@ -376,7 +390,7 @@ function getQuestion(part) {
           'Do you think being on time is more important now than in the past?',
           'How do people make sure they are on time for an appointment?',
           'Why do you think some people are frequently late?',
-          'Is it easy to control one\'s time?',
+          "Is it easy to control one's time?",
           'How can a person balance their daily schedule?',
           'What is the main reason people run out of time?'
         ]
@@ -425,10 +439,10 @@ function getQuestion(part) {
         usedQuestions.pop()
       }
     }
-    const questionNumber = Math.floor(Math.random() * (questions.length))
+    const questionNumber = Math.floor(Math.random() * questions.length)
     const question = questions[questionNumber]
     // ensures question chosen has not been repeated
-    if (usedQuestions.some(usedQuestion => usedQuestion.topic === question.topic)) {
+    if (usedQuestions.some((usedQuestion) => usedQuestion.topic === question.topic)) {
       // returns the question obtained from the rerun for displaying
       return getQuestion(part)
     } else {
@@ -460,12 +474,12 @@ function nextQuestion(part) {
     }
     const timer = document.querySelector('.timer')
     timer.classList.remove('safe', 'warning')
-    timer.textContent = "1 : 00"
-    updateInstruction("Prepare to answer the provided question! You have one minute to prepare.")
+    timer.textContent = '1 : 00'
+    updateInstruction('Prepare to answer the provided question! You have one minute to prepare.')
     setTimeout(() => {
       initCountdown()
-    }, ONE_SECOND);
-  } else if (part === 3){
+    }, ONE_SECOND)
+  } else if (part === 3) {
     // copy of questions from getQuestion(3)
     const questions = [
       {
@@ -538,7 +552,7 @@ function nextQuestion(part) {
           'Do you think being on time is more important now than in the past?',
           'How do people make sure they are on time for an appointment?',
           'Why do you think some people are frequently late?',
-          'Is it easy to control one\'s time?',
+          "Is it easy to control one's time?",
           'How can a person balance their daily schedule?',
           'What is the main reason people run out of time?'
         ]
@@ -590,7 +604,8 @@ function nextQuestion(part) {
     if (questionNumber < currentTopic.questions.length) {
       questionText.textContent = currentTopic.questions[questionNumber]
       const topicText = document.querySelector('.topic')
-      topicText.textContent = 'Topic: ' + currentTopic.topic + ' (' + topicID + '.' + (Number(questionNumber) + 1) + ')'
+      topicText.textContent =
+        'Topic: ' + currentTopic.topic + ' (' + topicID + '.' + (Number(questionNumber) + 1) + ')'
     } else {
       usedQuestions.push(currentTopic)
       const questionObject = getQuestion(3)
@@ -598,13 +613,17 @@ function nextQuestion(part) {
       questionText.textContent = questionObject.questions[0]
     }
     timerText.classList.remove('safe', 'warning')
-    timerText.textContent = "0 : 00"
+    timerText.textContent = '0 : 00'
     const timer = initTimer(3)
     const nextButton = document.querySelector('.next-button')
-    nextButton.addEventListener('click', () => {
-      clearInterval(timer)
-      nextQuestion(part)
-    }, {once: true})
+    nextButton.addEventListener(
+      'click',
+      () => {
+        clearInterval(timer)
+        nextQuestion(part)
+      },
+      { once: true }
+    )
   }
 }
 
@@ -625,12 +644,14 @@ function initCountdown() {
     }
     if (seconds <= 0) {
       clearInterval(countdown)
-      updateInstruction("Answer the given question now! Your answer should be around 2 minutes long. Press 'Next Question' when you're done!")
+      updateInstruction(
+        "Answer the given question now! Your answer should be around 2 minutes long. Press 'Next Question' when you're done!"
+      )
       // pass timer into showNextButton so that it can be cleared
       const timer = initTimer(2)
       showNextButton(2, timer)
     }
-  }, ONE_SECOND);
+  }, ONE_SECOND)
 }
 
 function showNextButton(part, timer) {
@@ -640,11 +661,15 @@ function showNextButton(part, timer) {
   nextButton.classList.add('next-button')
   nextButton.textContent = 'Next Question'
   buttons.appendChild(nextButton)
-  nextButton.addEventListener('click', () => {
-    clearInterval(timer)
-    nextQuestion(part)
-    nextButton.remove()
-  }, {once: true})
+  nextButton.addEventListener(
+    'click',
+    () => {
+      clearInterval(timer)
+      nextQuestion(part)
+      nextButton.remove()
+    },
+    { once: true }
+  )
 }
 
 function initTimer(part) {
@@ -685,6 +710,6 @@ function initTimer(part) {
         timerText.classList.add('safe')
       }
     }
-  }, ONE_SECOND);
+  }, ONE_SECOND)
   return timer
 }
