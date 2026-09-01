@@ -118,7 +118,6 @@ function renderPracticeUI(part) {
     timerBox.appendChild(timerText)
     document.body.appendChild(timerBox)
     const timer = initTimer(3)
-    console.log(timer)
     const nextButton = document.createElement('button')
     nextButton.type = 'button'
     nextButton.classList.add('next-button')
@@ -466,7 +465,7 @@ function nextQuestion(part) {
     nextButton.textContent = 'Next Question'
     buttons.appendChild(nextButton)
     updateInstruction("Answer the provided question! Click 'Next Question' when you're done.")
-    nextButton.addEventListener('click', () => nextQuestion(part))
+    nextButton.addEventListener('click', () => nextQuestion(part), {once: true})
   } else if (part === 2) {
     // remove all existing points first
     const questionBoxPoints = document.querySelectorAll('.question-box p')
@@ -623,10 +622,18 @@ function nextQuestion(part) {
       topicText.textContent = 'Topic: ' + questionObject.topic + ' (' + questionObject.id + '.1)'
       questionText.textContent = questionObject.questions[0]
     }
+    // remove existing next-button and add it again to fix mobile hover animation staying after click
+    const oldNextButton = document.querySelector('.next-button')
+    oldNextButton.remove()
     timerText.classList.remove('safe', 'warning')
     timerText.textContent = '0 : 00'
     const timer = initTimer(3)
-    const nextButton = document.querySelector('.next-button')
+    const nextButton = document.createElement('button')
+    nextButton.type = 'button'
+    nextButton.classList.add('next-button')
+    nextButton.textContent = 'Next Question'
+    const buttons = document.querySelector('.buttons')
+    buttons.appendChild(nextButton)
     nextButton.addEventListener(
       'click',
       () => {
