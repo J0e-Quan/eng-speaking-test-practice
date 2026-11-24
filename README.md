@@ -18,6 +18,7 @@ Live demo link: https://j0e-quan.github.io/eng-speaking-test-practice/
 - Built-in timers ensure you are prepared to speak for the specified lengths
 - Extensive question bank provides practice on a wide range of topics
 - Responsive design ensures site is usable on any device
+- The site can be installed as a PWA that opens in its own window for avoiding distractions
 
 ## Credits:
 
